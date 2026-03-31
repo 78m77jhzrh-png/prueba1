@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draco Ultra | Gemini Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="gemini-shell">
+        <!-- Sidebar Minimalista -->
+        <aside class="side-panel" id="side-panel">
+            <div class="top-actions">
+                <button class="menu-btn">☰</button>
+                <button class="new-chat" id="new-chat-btn">
+                    <span class="plus">+</span>
+                    <span class="text">Nuevo chat</span>
+                </button>
+            </div>
+            
+            <div class="recents-section">
+                <p class="section-label">Recientes</p>
+                <div id="recent-list" class="history-scroll">
+                    <!-- Historial dinámico -->
+                </div>
+            </div>
+
+            <div class="side-footer">
+                <div class="nav-item"><span>💎</span> Gem Manager</div>
+                <div class="nav-item"><span>⚙️</span> Configuración</div>
+                <div class="user-pill">
+                    <div class="avatar-circle">U</div>
+                    <span class="user-name">Usuario Pro</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="gemini-header">
+                <div class="model-selector">
+                    <span>Draco 2.9 Ultra</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </header>
+
+            <div id="chat-conversation" class="chat-flow">
+                <!-- Pantalla de Bienvenida Estilo Gemini -->
+                <div class="gemini-welcome">
+                    <h1 class="gradient-text">Hola, Usuario.</h1>
+                    <h2 class="sub-text">¿En qué puedo ayudarte hoy?</h2>
+                    
+                    <div class="gemini-cards">
+                        <div class="card">Escribe un script de Python para automatizar correos.</div>
+                        <div class="card">Explícame el concepto de computación cuántica.</div>
+                        <div class="card">Ayúdame a redactar un correo profesional.</div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="input-area">
+                <div class="input-container">
+                    <textarea id="user-input" placeholder="Introduce una pregunta aquí" rows="1"></textarea>
+                    <div class="input-tools">
+                        <div class="left-tools">
+                            <button class="tool">🖼️</button>
+                            <button class="tool">📎</button>
+                        </div>
+                        <button id="send-btn" class="send-circle">
+                            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <p class="disclaimer">Draco puede mostrar información inexacta, incluso sobre personas. <a href="#">Tu privacidad y las aplicaciones de Draco</a></p>
+            </footer>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
