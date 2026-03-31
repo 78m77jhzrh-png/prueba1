@@ -5,16 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Draco Ultra | Gemini Edition</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fira+Code&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
     <div class="gemini-shell">
         <!-- Sidebar Minimalista -->
         <aside class="side-panel" id="side-panel">
             <div class="top-actions">
-                <button class="menu-btn">☰</button>
+                <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                    <i class="ph ph-list"></i>
+                </button>
                 <button class="new-chat" id="new-chat-btn">
-                    <span class="plus">+</span>
+                    <i class="ph ph-plus"></i>
                     <span class="text">Nuevo chat</span>
                 </button>
             </div>
@@ -22,13 +25,35 @@
             <div class="recents-section">
                 <p class="section-label">Recientes</p>
                 <div id="recent-list" class="history-scroll">
-                    <!-- Historial dinámico -->
+                    <!-- Ejemplos estáticos de historial -->
+                    <div class="history-item">
+                        <i class="ph ph-chat-circle"></i>
+                        <span>Script de Python para correos</span>
+                    </div>
+                    <div class="history-item">
+                        <i class="ph ph-chat-circle"></i>
+                        <span>Conceptos de cuántica</span>
+                    </div>
+                    <div class="history-item">
+                        <i class="ph ph-chat-circle"></i>
+                        <span>Redacción de correo profesional</span>
+                    </div>
                 </div>
             </div>
 
             <div class="side-footer">
-                <div class="nav-item"><span>💎</span> Gem Manager</div>
-                <div class="nav-item"><span>⚙️</span> Configuración</div>
+                <button class="nav-item">
+                    <i class="ph ph-gem"></i>
+                    <span>Gem Manager</span>
+                </button>
+                <button class="nav-item">
+                    <i class="ph ph-gear"></i>
+                    <span>Configuración</span>
+                </button>
+                <button class="nav-item">
+                    <i class="ph ph-clock-counter-clockwise"></i>
+                    <span>Actividad</span>
+                </button>
                 <div class="user-pill">
                     <div class="avatar-circle">U</div>
                     <span class="user-name">Usuario Pro</span>
@@ -39,37 +64,83 @@
         <!-- Main Content -->
         <main class="main-content">
             <header class="gemini-header">
+                <button class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+                    <i class="ph ph-list"></i>
+                </button>
                 <div class="model-selector">
-                    <span>Draco 2.9 Ultra</span>
-                    <span class="arrow">▼</span>
+                    <span class="model-name">Draco 2.9 Ultra</span>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn"><i class="ph ph-share-network"></i></button>
+                    <button class="icon-btn"><i class="ph ph-dots-three-vertical"></i></button>
                 </div>
             </header>
+
+            <div class="toolbar">
+                <button class="toolbar-btn active" id="mode-general"><i class="ph ph-chat-teardrop"></i> General</button>
+                <button class="toolbar-btn" id="mode-programming"><i class="ph ph-code"></i> Programación</button>
+                <button class="toolbar-btn" id="mode-games"><i class="ph ph-game-controller"></i> Juegos</button>
+                <div class="toolbar-divider"></div>
+                <button class="toolbar-btn" id="theme-warm"><i class="ph ph-sun"></i> Tonos Cálidos</button>
+            </div>
 
             <div id="chat-conversation" class="chat-flow">
                 <!-- Pantalla de Bienvenida Estilo Gemini -->
                 <div class="gemini-welcome">
-                    <h1 class="gradient-text">Hola, Usuario.</h1>
-                    <h2 class="sub-text">¿En qué puedo ayudarte hoy?</h2>
+                    <div class="welcome-header">
+                        <h1 class="gradient-text">Hola, Usuario.</h1>
+                        <h2 class="sub-text">¿En qué puedo ayudarte hoy?</h2>
+                    </div>
                     
                     <div class="gemini-cards">
-                        <div class="card">Escribe un script de Python para automatizar correos.</div>
-                        <div class="card">Explícame el concepto de computación cuántica.</div>
-                        <div class="card">Ayúdame a redactar un correo profesional.</div>
+                        <button class="card">
+                            <i class="ph ph-code"></i>
+                            <div class="card-content">
+                                <span class="card-title">Escribe un script de Python</span>
+                                <span class="card-desc">para automatizar correos diarios</span>
+                            </div>
+                        </button>
+                        <button class="card">
+                            <i class="ph ph-lightbulb"></i>
+                            <div class="card-content">
+                                <span class="card-title">Explícame el concepto</span>
+                                <span class="card-desc">de computación cuántica de forma sencilla</span>
+                            </div>
+                        </button>
+                        <button class="card">
+                            <i class="ph ph-pencil-simple"></i>
+                            <div class="card-content">
+                                <span class="card-title">Ayúdame a redactar</span>
+                                <span class="card-desc">un correo profesional para mi jefe</span>
+                            </div>
+                        </button>
+                        <button class="card">
+                            <i class="ph ph-compass"></i>
+                            <div class="card-content">
+                                <span class="card-title">Sugiere lugares para visitar</span>
+                                <span class="card-desc">en un viaje de 3 días a Tokio</span>
+                            </div>
+                        </button>
                     </div>
                 </div>
             </div>
 
             <footer class="input-area">
-                <div class="input-container">
-                    <textarea id="user-input" placeholder="Introduce una pregunta aquí" rows="1"></textarea>
-                    <div class="input-tools">
-                        <div class="left-tools">
-                            <button class="tool">🖼️</button>
-                            <button class="tool">📎</button>
-                        </div>
-                        <button id="send-btn" class="send-circle">
-                            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                <div class="input-wrapper">
+                    <div class="input-container" id="input-container">
+                        <button class="tool-btn add-file-btn" aria-label="Add file">
+                            <i class="ph ph-plus-circle"></i>
                         </button>
+                        <textarea id="user-input" placeholder="Introduce una pregunta aquí" rows="1"></textarea>
+                        <div class="right-tools">
+                            <button class="tool-btn" aria-label="Use microphone">
+                                <i class="ph ph-microphone"></i>
+                            </button>
+                            <button id="send-btn" class="send-btn" disabled aria-label="Send message">
+                                <i class="ph ph-paper-plane-right"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <p class="disclaimer">Draco puede mostrar información inexacta, incluso sobre personas. <a href="#">Tu privacidad y las aplicaciones de Draco</a></p>
